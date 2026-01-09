@@ -1,0 +1,39 @@
+# This is an example mods.toml file. It contains the data relating to the loading mods.
+# There are several mandatory fields (#mandatory), and many more that are optional (#optional).
+# The overall format is standard TOML format, v0.5.0.
+# Note that there are a couple of TOML lists in this file.
+# Find more information on toml format here:  https://github.com/toml-lang/toml
+# The name of the mod loader type to load - for regular FML @Mod mods it should be javafml
+modLoader="javafml"
+loaderVersion="[40,)"
+license="MIT"
+issueTrackerURL="https://github.com/jackgong/mc-create-rail-signal/issues"
+showAsResourcePack=false
+
+[[mods]]
+modId="createrailsignal"
+version="1.0.0"
+displayName="Create Rail Signal Extension"
+authors="jackgong"
+description='''
+Create机械动力扩展模组：支持路线预约的双向/单向铁路信号灯！
+- 双向/单向信号灯，放置方式与Create一致
+- 列车跨区块路线预约，支持多路线并行
+- 兼容Create时刻表，路径失败时聊天提示+10秒停车
+- 扳手右击释放预约，轨道高光显示已预约路线
+'''
+
+# 依赖Create模组
+[[dependencies.createrailsignal]]
+modId="create"
+mandatory=true
+versionRange="[0.5.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.createrailsignal]]
+modId="forge"
+mandatory=true
+versionRange="[40,)"
+ordering="NONE"
+side="BOTH"
