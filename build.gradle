@@ -1,31 +1,19 @@
 // 应用Forge Gradle插件（适配1.18.2的FG4版本）
 plugins {
-    id 'net.minecraftforge.gradle' version '5.1.+'
-    id 'eclipse'
-    id 'idea'
     id 'java'
-    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '5.1.+' // 根据MC版本调整FG版本
 }
 
-// 模组核心配置（与gradle.properties联动，也可直接硬编码）
-version = project.hasProperty('mod_version') ? project.mod_version : '1.0.0'
-group = 'com.jackgong' // 包名前缀，与代码中的package一致
-archivesBaseName = project.hasProperty('mod_id') ? project.mod_id : 'createrailsignal'
-
-// Java编译配置（1.18.2必须用JDK 17）
+// 核心修正：Java 编译配置（解决 encoding 错误）
 java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
-    toolchain.languageVersion = JavaLanguageVersion.of(17)
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17) // 1.18+ MC 要求 Java 17，1.16- 用 8
+    }
+    compileJava {
+        options.encoding = 'UTF-8' // 正确的编码配置方式
+        options.release = 17 // 与 Java 版本匹配
+    }
 }
-
-// 源文件编码配置
-tasks.withType(JavaCompile).configureEach {
-    it.encoding = 'UTF-8'
-    it.options.release = 17
-}
-
-// 仓库配置（下载依赖的来源）
 repositories {
     // Create机械动力的Maven仓库
     maven { url = 'https://maven.shedaniel.me/' }
@@ -43,42 +31,31 @@ dependencies {
     // Create机械动力依赖（1.18.2-0.5.1，需用fg.deobf处理混淆）
     implementation fg.deobf('com.simibubi.create:create-1.18.2:0.5.1.fabric+forge')
 }
-
-// Forge专属配置
+// Minecraft 运行配置（之前修正的 debug 部分）
 minecraft {
-    // 渠道配置（官方版）
-    mappings channel: 'official', version: '1.18.2'
+    // 核心补充：映射配置（缺失导致的报错根源）
+    mappings channel: 'official', version: '1.20.1'
 
-    // 运行配置（测试用的客户端/服务端）
     runs {
         client {
-            workingDirectory project.file('run/client')
-            // 客户端启动参数
-            args '--username', 'DevPlayer'
-            // 启用调试
-            debug {
-                enabled = true
-                settings = '-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005'
-            }
-            // 依赖模块
+            debug = true
+            // 修正：FG5+ 用 jvmArguments 而非 debugJvmArguments
+            jvmArguments = [
+                    '-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005'
+            ]
+            mainClass = 'net.minecraftforge.userdev.LaunchTesting'
+            workingDirectory = project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
             mods {
-                createrailsignal {
-                    source sourceSets.main
-                }
-            }
-        }
-
-        server {
-            workingDirectory project.file('run/server')
-            // 依赖模块
-            mods {
-                createrailsignal {
+                nrsg {
                     source sourceSets.main
                 }
             }
         }
     }
 }
+
 
 // 资源处理（替换mods.toml中的变量，比如版本、作者）
 processResources {
