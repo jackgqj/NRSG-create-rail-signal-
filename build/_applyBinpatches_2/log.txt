@@ -1,17 +1,17 @@
 Java Launcher: C:\Program Files\Java\jdk-17\bin\java.exe
-Arguments: '--clean, C:\Users\seewo\.gradle\caches\forge_gradle\mcp_repo\net\minecraft\joined\1.18.2-20220404.173914\joined-1.18.2-20220404.173914-srg.jar, --output, C:\Users\seewo\.gradle\caches\forge_gradle\minecraft_user_repo\net\minecraftforge\forge\1.18.2-40.3.0\forge-1.18.2-40.3.0-binpatched.jar, --apply, C:\Users\seewo\.gradle\caches\forge_gradle\minecraft_user_repo\net\minecraftforge\forge\1.18.2-40.3.0\forge-1.18.2-40.3.0-binpatches.lzma'
+Arguments: '--clean, C:\Users\GongQ\.gradle\caches\forge_gradle\mcp_repo\net\minecraft\joined\1.18.2-20220404.173914\joined-1.18.2-20220404.173914-srg.jar, --output, C:\Users\GongQ\.gradle\caches\forge_gradle\minecraft_user_repo\net\minecraftforge\forge\1.18.2-40.3.0\forge-1.18.2-40.3.0-binpatched.jar, --apply, C:\Users\GongQ\.gradle\caches\forge_gradle\minecraft_user_repo\net\minecraftforge\forge\1.18.2-40.3.0\forge-1.18.2-40.3.0-binpatches.lzma'
 Classpath:
- - C:\Users\seewo\.gradle\caches\forge_gradle\maven_downloader\net\minecraftforge\binarypatcher\1.0.12\binarypatcher-1.0.12-fatjar.jar
-Working directory: C:\Users\seewo\Documents\nrsg\build\_applyBinpatches_2
+ - C:\Users\GongQ\.gradle\caches\forge_gradle\maven_downloader\net\minecraftforge\binarypatcher\1.0.12\binarypatcher-1.0.12-fatjar.jar
+Working directory: C:\Users\GongQ\Documents\NRSG-create-rail-signal--main\build\_applyBinpatches_2
 Main class: net.minecraftforge.binarypatcher.ConsoleTool
 ====================================
 Applying: 
-  Clean:     C:\Users\seewo\.gradle\caches\forge_gradle\mcp_repo\net\minecraft\joined\1.18.2-20220404.173914\joined-1.18.2-20220404.173914-srg.jar
-  Output:    C:\Users\seewo\.gradle\caches\forge_gradle\minecraft_user_repo\net\minecraftforge\forge\1.18.2-40.3.0\forge-1.18.2-40.3.0-binpatched.jar
+  Clean:     C:\Users\GongQ\.gradle\caches\forge_gradle\mcp_repo\net\minecraft\joined\1.18.2-20220404.173914\joined-1.18.2-20220404.173914-srg.jar
+  Output:    C:\Users\GongQ\.gradle\caches\forge_gradle\minecraft_user_repo\net\minecraftforge\forge\1.18.2-40.3.0\forge-1.18.2-40.3.0-binpatched.jar
   KeepData:  false
   Unpatched: false
-  Patches:   C:\Users\seewo\.gradle\caches\forge_gradle\minecraft_user_repo\net\minecraftforge\forge\1.18.2-40.3.0\forge-1.18.2-40.3.0-binpatches.lzma
-Loading patches file: C:\Users\seewo\.gradle\caches\forge_gradle\minecraft_user_repo\net\minecraftforge\forge\1.18.2-40.3.0\forge-1.18.2-40.3.0-binpatches.lzma
+  Patches:   C:\Users\GongQ\.gradle\caches\forge_gradle\minecraft_user_repo\net\minecraftforge\forge\1.18.2-40.3.0\forge-1.18.2-40.3.0-binpatches.lzma
+Loading patches file: C:\Users\GongQ\.gradle\caches\forge_gradle\minecraft_user_repo\net\minecraftforge\forge\1.18.2-40.3.0\forge-1.18.2-40.3.0-binpatches.lzma
   Reading patch com.mojang.blaze3d.pipeline.RenderTarget.binpatch
     Checksum: c9bb7d14 Exists: true
   Reading patch com.mojang.blaze3d.platform.GlStateManager$BlendState.binpatch
@@ -2560,7 +2560,7 @@ Loading patches file: C:\Users\seewo\.gradle\caches\forge_gradle\minecraft_user_
     Checksum: 29a64636 Exists: true
   Reading patch net.minecraft.world.level.storage.loot.providers.nbt.ContextNbtProvider.binpatch
     Checksum: 9b7f69fe Exists: true
-Processing: C:\Users\seewo\.gradle\caches\forge_gradle\mcp_repo\net\minecraft\joined\1.18.2-20220404.173914\joined-1.18.2-20220404.173914-srg.jar
+Processing: C:\Users\GongQ\.gradle\caches\forge_gradle\mcp_repo\net\minecraft\joined\1.18.2-20220404.173914\joined-1.18.2-20220404.173914-srg.jar
   Patching com/mojang/blaze3d/pipeline/RenderTarget 1/1
   Patching com/mojang/blaze3d/platform/GlStateManager$BlendState 1/1
   Patching com/mojang/blaze3d/platform/GlStateManager$BooleanState 1/1

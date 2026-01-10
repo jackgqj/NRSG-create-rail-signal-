@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.simibubi.create</groupId>
+  <artifactId>create-1.18.2</artifactId>
+  <version>0.5.1.i-435</version>
+  <packaging>pom</packaging>
+  <dependencies>
+    <dependency>
+      <groupId>com.tterrag.registrate</groupId>
+      <artifactId>Registrate</artifactId>
+      <version>MC1.18.2-1.1.3</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.jozufozu.flywheel</groupId>
+      <artifactId>flywheel-forge-1.18.2</artifactId>
+      <version>0.6.11-107</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>mezz.jei</groupId>
+      <artifactId>jei-1.18.2</artifactId>
+      <version>9.7.2.277</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>top.theillusivec4.curios</groupId>
+      <artifactId>curios-forge</artifactId>
+      <version>1.18.2-5.0.7.0</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.squiddev</groupId>
+      <artifactId>cc-tweaked-1.18.2</artifactId>
+      <version>1.100.10</version>
+      <scope>runtime</scope>
+    </dependency>
+  </dependencies>
+</project>

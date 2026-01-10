@@ -1,25 +1,68 @@
-// 应用Forge Gradle插件（适配1.18.2的FG4版本）
 plugins {
-    id 'java'
-    id 'net.minecraftforge.gradle' version '5.1.+' // 根据MC版本调整FG版本
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
 
-// 核心修正：Java 编译配置（解决 encoding 错误）
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(17) // 1.18+ MC 要求 Java 17，1.16- 用 8
-    }
-    compileJava {
-        options.encoding = 'UTF-8' // 正确的编码配置方式
-        options.release = 17 // 与 Java 版本匹配
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+// Mojang ships Java 17 to end users in 1.18+, so your mod should target Java 17.
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
+minecraft {
+    // 关键修复：指定映射通道和版本（适配1.18.2）
+    mappingChannel = 'official'  // 使用官方映射（推荐）
+    mappingVersion = '1.18.2'    // 与Minecraft版本严格一致
+
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            property 'forge.enabledGameTestNamespaces', mod_id
+
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {
+            property 'forge.enabledGameTestNamespaces', mod_id
+        }
+
+        server {
+            property 'forge.enabledGameTestNamespaces', mod_id
+            args '--nogui'
+        }
+
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', mod_id
+        }
+
+        data {
+            workingDirectory project.file('run-data')
+            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+        }
     }
 }
+
 repositories {
-    // Create机械动力的Maven仓库
-    maven { url = 'https://maven.shedaniel.me/' }
-    // Forge官方仓库
+    // 核心修复：Create官方Maven仓库（替换错误的shedaniel.me）
+    maven { url = 'https://maven.simibubi.com/' }
+    // Forge官方仓库（保留）
     maven { url = 'https://maven.minecraftforge.net/' }
-    // Maven中央仓库（依赖兜底）
+    // Maven中央仓库（兜底，保留）
     mavenCentral()
 }
 
@@ -28,32 +71,8 @@ dependencies {
     // Minecraft + Forge核心依赖（1.18.2-40.3.0）
     minecraft 'net.minecraftforge:forge:1.18.2-40.3.0'
 
-    // Create机械动力依赖（1.18.2-0.5.1，需用fg.deobf处理混淆）
-    implementation fg.deobf('com.simibubi.create:create-1.18.2:0.5.1.fabric+forge')
-}
-// Minecraft 运行配置（之前修正的 debug 部分）
-minecraft {
-    // 核心补充：映射配置（缺失导致的报错根源）
-    mappings channel: 'official', version: '1.20.1'
-
-    runs {
-        client {
-            debug = true
-            // 修正：FG5+ 用 jvmArguments 而非 debugJvmArguments
-            jvmArguments = [
-                    '-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005'
-            ]
-            mainClass = 'net.minecraftforge.userdev.LaunchTesting'
-            workingDirectory = project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
-            mods {
-                nrsg {
-                    source sourceSets.main
-                }
-            }
-        }
-    }
+    // 核心修复：1.18.2 Forge版Create的正确坐标（无fabric，首字母大写Create）
+    implementation fg.deobf(fileTree(dir: 'libs/create', include: '*.jar'))
 }
 
 
